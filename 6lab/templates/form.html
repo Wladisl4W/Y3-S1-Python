@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Медицинская система - Добавление</title>
+    <meta charset="utf-8">
+    <style>
+        body {
+            background-color: #1a1a1a;
+            color: #f0f0f0;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #2a2a2a;
+            padding: 25px;
+            border-radius: 10px;
+            border: 1px solid #444;
+        }
+        h1 {
+            color: #FFD700;
+            text-align: center;
+            margin-top: 0;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #444;
+        }
+        .form-section {
+            background-color: #333;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            border: 1px solid #555;
+        }
+        h2 {
+            color: #FFD700;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #f0f0f0;
+            font-weight: bold;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            background-color: #444;
+            color: #f0f0f0;
+            border: 1px solid #666;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+        button {
+            background-color: #FFD700;
+            color: #1a1a1a;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 16px;
+            width: 100%;
+        }
+        button:hover {
+            background-color: #FFC400;
+        }
+        .nav-links {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+        }
+        .nav-links a {
+            color: #FFD700;
+            text-decoration: none;
+            padding: 10px 20px;
+            border: 1px solid #FFD700;
+            border-radius: 4px;
+            flex: 1;
+            text-align: center;
+        }
+        .nav-links a:hover {
+            background-color: #FFD700;
+            color: #1a1a1a;
+        }
+        .nav-links a:not(:last-child) {
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏥 Медицинская система</h1>
+
+        <div class="form-section">
+            <h2>➕ Добавить пациента</h2>
+            <form action="/patients" method="post">
+                <div class="form-group">
+                    <label for="name">Имя:</label>
+                    <input type="text" id="name" name="name" required placeholder="ФИО пациента">
+                </div>
+                <div class="form-group">
+                    <label for="birth_date">Дата рождения:</label>
+                    <input type="date" id="birth_date" name="birth_date">
+                </div>
+                <div class="form-group">
+                    <label for="gender">Пол:</label>
+                    <select id="gender" name="gender">
+                        <option value="">Не указан</option>
+                        <option value="мужской">Мужской</option>
+                        <option value="женский">Женский</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Телефон:</label>
+                    <input type="text" id="phone" name="phone" placeholder="+7 (XXX) XXX-XX-XX">
+                </div>
+                <button type="submit">Добавить пациента</button>
+            </form>
+        </div>
+
+        <div class="form-section">
+            <h2>👨‍⚕️ Добавить врача</h2>
+            <form action="/doctors" method="post">
+                <div class="form-group">
+                    <label for="name">Имя:</label>
+                    <input type="text" id="name" name="name" required placeholder="ФИО врача">
+                </div>
+                <div class="form-group">
+                    <label for="specialty">Специальность:</label>
+                    <input type="text" id="specialty" name="specialty" required placeholder="Специальность">
+                </div>
+                <div class="form-group">
+                    <label for="phone">Телефон:</label>
+                    <input type="text" id="phone" name="phone" placeholder="+7 (XXX) XXX-XX-XX">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" placeholder="email@clinic.ru">
+                </div>
+                <button type="submit">Добавить врача</button>
+            </form>
+        </div>
+
+        <div class="form-section">
+            <h2>📅 Добавить прием</h2>
+            <form action="/appointments" method="post">
+                <div class="form-group">
+                    <label for="patient_id">ID пациента:</label>
+                    <input type="number" id="patient_id" name="patient_id" min="1" required placeholder="ID пациента">
+                </div>
+                <div class="form-group">
+                    <label for="doctor_id">ID врача:</label>
+                    <input type="number" id="doctor_id" name="doctor_id" min="1" required placeholder="ID врача">
+                </div>
+                <div class="form-group">
+                    <label for="appointment_date">Дата приема:</label>
+                    <input type="datetime-local" id="appointment_date" name="appointment_date" required>
+                </div>
+                <div class="form-group">
+                    <label for="reason">Причина:</label>
+                    <textarea id="reason" name="reason" rows="3" placeholder="Причина обращения"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="status">Статус:</label>
+                    <select id="status" name="status">
+                        <option value="запланирован">Запланирован</option>
+                        <option value="завершен">Завершен</option>
+                        <option value="отменен">Отменен</option>
+                    </select>
+                </div>
+                <button type="submit">Добавить прием</button>
+            </form>
+        </div>
+
+        <div class="nav-links">
+            <a href="/patients">📋 Пациенты</a>
+            <a href="/doctors">📋 Врачи</a>
+            <a href="/appointments">📋 Приемы</a>
+        </div>
+
+        <div class="nav-links">
+            <a href="/export_patients_xml">📥 Экспорт пациентов</a>
+            <form method="post" action="/import_patients_xml" style="display: inline;"
+                  onsubmit="return confirm('Вы уверены, что хотите импортировать данные?');">
+                <button type="submit" style="background-color: #FFD700; color: #1a1a1a; border: 1px solid #FF8C00; padding: 10px 20px; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 16px; text-decoration: none; text-align: center; width: auto;">
+                    📤 Импорт пациентов
+                </button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

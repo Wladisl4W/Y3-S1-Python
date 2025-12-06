@@ -1,0 +1,38 @@
+<?xml version="1.0" ?>
+<patients>
+  <patient>
+    <id>1</id>
+    <name>Иванов Иван Иванович</name>
+    <birth_date>1985-06-15</birth_date>
+    <gender>мужской</gender>
+    <phone>+79123456789</phone>
+  </patient>
+  <patient>
+    <id>2</id>
+    <name>Петрова Мария Сергеевна</name>
+    <birth_date>1990-11-23</birth_date>
+    <gender>женский</gender>
+    <phone>+79234567890</phone>
+  </patient>
+  <patient>
+    <id>3</id>
+    <name>Сидоров Алексей Петрович</name>
+    <birth_date>1978-03-30</birth_date>
+    <gender>мужской</gender>
+    <phone>+79345678901</phone>
+  </patient>
+  <patient>
+    <id>4</id>
+    <name>Козлова Елена Анатольевна</name>
+    <birth_date>1995-08-12</birth_date>
+    <gender>женский</gender>
+    <phone>+79456789012</phone>
+  </patient>
+  <patient>
+    <id>5</id>
+    <name>Влад Коломиец</name>
+    <birth_date>2005-05-24</birth_date>
+    <gender>мужской</gender>
+    <phone>89182563840</phone>
+  </patient>
+</patients>
